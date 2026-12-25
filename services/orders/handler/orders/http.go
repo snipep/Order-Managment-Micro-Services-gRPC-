@@ -56,4 +56,3 @@ func (h *OrdersHttpHandler) CreateOrder(w http.ResponseWriter, r *http.Request) 
 	// return a success response
 	util.WriteJSON(w, http.StatusOK, res)
 }
-

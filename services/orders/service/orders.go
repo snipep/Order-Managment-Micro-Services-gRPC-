@@ -5,6 +5,7 @@ import (
 
 	"github.com/snipep/kitchen/services/common/genproto/orders"
 )
+
 // ordersDB is the in-memory database for orders
 var ordersDB = make([]*orders.Order, 0)
 

@@ -51,4 +51,3 @@ func (h *OrderGRPCHandler) CreateOrder(ctx context.Context, req *orders.CreateOr
 	}
 	return res, nil
 }
-

@@ -20,7 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	OrderService_CreateOrder_FullMethodName = "/OrderService/CreateOrder"
-	OrderService_GetOrders_FullMethodName  = "/OrderService/GetOrders"
+	OrderService_GetOrders_FullMethodName   = "/OrderService/GetOrders"
 )
 
 // OrderServiceClient is the client API for OrderService service.

@@ -350,11 +350,11 @@ func file_orders_proto_rawDescGZIP() []byte {
 
 var file_orders_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_orders_proto_goTypes = []any{
-	(*Order)(nil),              // 0: Order
+	(*Order)(nil),               // 0: Order
 	(*CreateOrderRequest)(nil),  // 1: CreateOrderRequest
 	(*CreateOrderResponse)(nil), // 2: CreateOrderResponse
-	(*GetOrdersRequest)(nil),   // 3: GetOrdersRequest
-	(*GetOrdersResponse)(nil),  // 4: GetOrdersResponse
+	(*GetOrdersRequest)(nil),    // 3: GetOrdersRequest
+	(*GetOrdersResponse)(nil),   // 4: GetOrdersResponse
 }
 var file_orders_proto_depIdxs = []int32{
 	0, // 0: GetOrdersResponse.orders:type_name -> Order

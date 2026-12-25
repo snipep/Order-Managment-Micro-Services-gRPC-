@@ -11,5 +11,5 @@ type OrderService interface {
 	// CreateOrder creates a new order and adds it to the database
 	CreateOrder(context.Context, *orders.Order) error
 	// GetOrder returns all orders from the database
-	GetOrder(context.Context) []*orders.Order	
+	GetOrder(context.Context) []*orders.Order
 }

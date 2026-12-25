@@ -13,7 +13,7 @@ func NewGRPCClient(addr string) *grpc.ClientConn {
 	// grpc.WithTransportCredentials creates a new transport credentials
 	// insecure.NewCredentials() creates a new insecure transport credentials
 	conn, err := grpc.NewClient(addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
-	if err != nil{
+	if err != nil {
 		log.Fatalf("did not connect: %v", err)
 	}
 	return conn
@@ -22,7 +22,7 @@ func NewGRPCClient(addr string) *grpc.ClientConn {
 // main starts the http server
 func main() {
 	// NewHttpServer creates a new http server
-	httpServer := NewHttpServer(":1000")
+	httpServer := NewHttpServer(":8001")
 	// Run starts the http server
-	httpServer.Run() 
+	httpServer.Run()
 }

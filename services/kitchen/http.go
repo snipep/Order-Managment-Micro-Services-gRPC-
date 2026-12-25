@@ -5,6 +5,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/snipep/kitchen/services/common/genproto/orders"
@@ -27,7 +28,11 @@ func (s *httpServer) Run() error {
 	router := http.NewServeMux()
 
 	// Connect to the gRPC server
-	conn := NewGRPCClient(":9000")
+	ordersAddr := os.Getenv("ORDERS_ADDR")
+	if ordersAddr == "" {
+		ordersAddr = "127.0.0.1:9000"
+	}
+	conn := NewGRPCClient(ordersAddr)
 	defer conn.Close()
 
 	// Handle the "/" path
@@ -46,7 +51,9 @@ func (s *httpServer) Run() error {
 			Quantity:   1,
 		})
 		if err != nil {
-			log.Fatalf("client error: %v", err)
+			log.Printf("orders service error: %v", err)
+			http.Error(w, "orders service unavailable", http.StatusBadGateway)
+			return
 		}
 
 		// Get the list of orders from the gRPC server
@@ -54,7 +61,9 @@ func (s *httpServer) Run() error {
 			CustomerID: 42,
 		})
 		if err != nil {
-			log.Fatalf("client error: %v", err)
+			log.Printf("orders service error: %v", err)
+			http.Error(w, "orders service unavailable", http.StatusBadGateway)
+			return
 		}
 
 		// Parse the template and execute it with the orders list
@@ -94,4 +103,3 @@ var ordersTemplate = `
 </body>
 </html>
 `
-
